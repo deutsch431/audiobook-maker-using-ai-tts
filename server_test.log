@@ -1,0 +1,34 @@
+INFO:     Started server process [2900]
+INFO:     Waiting for application startup.
+2026-07-13 22:26:57,094 - main - INFO - Initializing database...
+2026-07-13 22:26:57,109 - main - INFO - Starting background queue worker...
+2026-07-13 22:26:57,109 - main - INFO - Application startup complete.
+2026-07-13 22:26:57,109 - worker - INFO - Background worker loop started.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8005 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50812 - "GET /api/voices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "GET /api/books HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "POST /api/books/test_adventure_20260713_222659/configure HTTP/1.1" 200 OK
+2026-07-13 22:26:59,099 - services.tts_client - INFO - Generating TTS chunk using gemini (Voice: Puck). Attempt 1/2
+2026-07-13 22:26:59,100 - services.tts_client - INFO - Successfully generated chunk at D:\Games\audiobook\book_projects_test\test_adventure_20260713_222659\audio\preview.wav
+INFO:     127.0.0.1:50812 - "POST /api/books/test_adventure_20260713_222659/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "GET /api/books/test_adventure_20260713_222659/audio/preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "POST /api/books/test_adventure_20260713_222659/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "GET /api/books/test_adventure_20260713_222659 HTTP/1.1" 200 OK
+2026-07-13 22:27:00,105 - worker - INFO - Processing synthesis task 31051023-ce7e-4cd6-84c1-eb9ac31fd00c for book test_adventure_20260713_222659
+2026-07-13 22:27:00,128 - services.tts_client - INFO - Generating TTS chunk using gemini (Voice: Puck). Attempt 1/15
+2026-07-13 22:27:00,130 - services.tts_client - INFO - Successfully generated chunk at D:\Games\audiobook\book_projects_test\test_adventure_20260713_222659\audio\chunks\0001-0003.wav
+2026-07-13 22:27:00,145 - services.tts_client - INFO - Generating TTS chunk using gemini (Voice: Puck). Attempt 1/15
+2026-07-13 22:27:00,146 - services.tts_client - INFO - Successfully generated chunk at D:\Games\audiobook\book_projects_test\test_adventure_20260713_222659\audio\chunks\0004-0005.wav
+2026-07-13 22:27:00,170 - worker - INFO - Synthesis completed successfully for book test_adventure_20260713_222659
+INFO:     127.0.0.1:50812 - "GET /api/books/test_adventure_20260713_222659 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "POST /api/books/test_adventure_20260713_222659/concatenate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "GET /api/books/test_adventure_20260713_222659 HTTP/1.1" 200 OK
+2026-07-13 22:27:01,172 - worker - INFO - Processing concatenation task 29ee5783-5fc3-4d4e-98e3-bcc83d2250a4 for book test_adventure_20260713_222659
+2026-07-13 22:27:01,190 - services.audio_manager - INFO - ffmpeg is available. Proceeding with ffmpeg concatenation.
+2026-07-13 22:27:01,192 - services.audio_manager - INFO - Running ffmpeg command: ffmpeg -y -f concat -safe 0 -i C:\Temp\tmptai44vdo.txt -c copy D:\Games\audiobook\book_projects_test\test_adventure_20260713_222659\audio\final\book_full.wav
+2026-07-13 22:27:01,218 - services.audio_manager - INFO - ffmpeg concatenation completed successfully.
+2026-07-13 22:27:01,230 - worker - INFO - Concatenation completed successfully for book test_adventure_20260713_222659
+INFO:     127.0.0.1:50812 - "GET /api/books/test_adventure_20260713_222659 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50812 - "GET /api/books/test_adventure_20260713_222659/audio/final HTTP/1.1" 200 OK
